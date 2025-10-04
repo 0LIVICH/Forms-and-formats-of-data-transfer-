@@ -1,0 +1,68 @@
+package ru.netology.server;
+
+import java.util.Map;
+
+/**
+ * Базовый класс для обработки HTTP запроса (без query параметров)
+ * Версия до реализации функциональности query параметров
+ */
+public class Request {
+    private final String method;
+    private final String path;
+    private final Map<String, String> headers;
+    private final String body;
+
+    public Request(String method, String path, Map<String, String> headers, String body) {
+        this.method = method;
+        this.path = path;
+        this.headers = headers;
+        this.body = body;
+    }
+
+    /**
+     * Возвращает HTTP метод запроса
+     */
+    public String getMethod() {
+        return method;
+    }
+
+    /**
+     * Возвращает полный путь запроса
+     */
+    public String getPath() {
+        return path;
+    }
+
+    /**
+     * Возвращает заголовок по имени
+     */
+    public String getHeader(String name) {
+        return headers.get(name);
+    }
+
+    /**
+     * Возвращает все заголовки
+     */
+    public Map<String, String> getHeaders() {
+        return headers;
+    }
+
+    /**
+     * Возвращает тело запроса
+     */
+    public String getBody() {
+        return body;
+    }
+
+    /**
+     * Возвращает Content-Type заголовок
+     */
+    public String getContentType() {
+        return headers.getOrDefault("Content-Type", "");
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Request{method='%s', path='%s'}", method, path);
+    }
+}
