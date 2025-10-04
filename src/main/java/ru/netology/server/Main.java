@@ -20,8 +20,9 @@ public class Main {
                     <ul>
                         <li><a href="/messages">/messages</a> - получить все сообщения</li>
                         <li><a href="/messages?last=10">/messages?last=10</a> - получить последние 10 сообщений</li>
-                        <li><a href="/messages?id=5&count=20">/messages?id=5&count=20</a> - пример с несколькими параметрами</li>
+                        <li><a href="/messages?id=5&count=20">/messages?id=5&count=20</a> - пример с нескольками параметрами</li>
                         <li><a href="/hello?name=Мир">/hello?name=Мир</a> - приветствие с именем</li>
+                        <li><a href="/form">/form</a> - форма для тестирования POST параметров</li>
                     </ul>
                 </body>
                 </html>
@@ -40,7 +41,7 @@ public class Main {
                     .collect(java.util.stream.Collectors.toMap(
                             param -> param.getName(),
                             param -> param.getValue(),
-                            (existing, replacement) -> existing)); // Если дублирующиеся ключи, берем первый
+                            (existing, replacement) -> existing));
             
             if (queryParams.isEmpty()) {
                 response.append("<p>Все сообщения:</p>");
